@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="A modern daily task manager to organize, achieve, and celebrate your goals" />
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Task Manager" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Task Manager</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Register Service Worker for offline support
+      if ('serviceWorker' in navigator) {
+        // Register immediately, don't wait for load
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+          .then((registration) => {
+            console.log('✓ Service Worker registered successfully')
+            console.log('  Scope:', registration.scope)
+            console.log('  Active:', registration.active)
+            
+            // Check for updates
+            registration.update()
+          })
+          .catch((error) => {
+            console.error('✗ Service Worker registration failed:', error)
+          })
+      } else {
+        console.warn('Service Workers not supported')
+      }
+    </script>
+  </body>
+</html>
